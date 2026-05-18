@@ -15,6 +15,7 @@ Ketika saya mengetikkan pesan di salah satu client dan menekan Enter, pesan ters
 Modifikasi dilakukan pada client.rs (alamat tujuan) dan server.rs (alamat listening).
 Karena ini adalah koneksi dua arah, jika server pindah "pintu" (port), maka client juga harus diarahkan ke nomor "pintu" yang sama agar bisa terhubung
 
+## Experiment 2.3: Small changes, add IP and Port
 ![alt text](image-4.png)
 ![alt text](image-5.png)
 ![alt text](image-6.png)
