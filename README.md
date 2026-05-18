@@ -14,3 +14,12 @@ Ketika saya mengetikkan pesan di salah satu client dan menekan Enter, pesan ters
 ## Experiment 2.2: Modifying port
 Modifikasi dilakukan pada client.rs (alamat tujuan) dan server.rs (alamat listening).
 Karena ini adalah koneksi dua arah, jika server pindah "pintu" (port), maka client juga harus diarahkan ke nomor "pintu" yang sama agar bisa terhubung
+
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-7.png)
+Pada eksperimen ini, saya memodifikasi kedua sisi aplikasi (Server dan Client) untuk mencapai output yang diinginkan:
+1. Modifikasi Server (server.rs): Saya mengubah logika broadcast pesan masuk. Sebelum disiarkan ke client lain, pesan teks asli digabungkan dengan SocketAddr (IP dan Port) milik pengirim menggunakan fungsi format!("{}: {}", addr, text). Ini memastikan semua penerima tahu dari mana pesan itu berasal.
+2. Modifikasi Client (client.rs): Saya mengubah bagian penanganan pesan masuk (incoming message) di sisi klien dengan menambahkan signature nama saya pada perintah println!. Hasilnya menjadi: println!("Gerry's Computer - From server: {}", text);.
+Dengan kombinasi kedua modifikasi ini, output akhir di terminal client berhasil menampilkan format yang tepat
